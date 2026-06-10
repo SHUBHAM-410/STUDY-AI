@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTU Prep AI — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: #f0f4f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1rem; }
+  .auth-wrap { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; width: 100%; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 40px rgba(0,0,0,0.1); }
+  .auth-hero { background: linear-gradient(135deg, #085041 0%, #1D9E75 100%); padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: space-between; color: white; }
+  .auth-hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+  .auth-hero p { font-size: 15px; opacity: 0.85; margin-top: 12px; line-height: 1.6; }
+  .feature-list { list-style: none; margin-top: 2rem; }
+  .feature-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 6px 0; opacity: 0.9; }
+  .feature-list li i { font-size: 18px; flex-shrink: 0; }
+  .auth-form-wrap { padding: 2.5rem; }
+  .auth-tabs { display: flex; border-bottom: 1.5px solid #e5e5e5; margin-bottom: 1.5rem; }
+  .auth-tab { flex: 1; padding: 10px; text-align: center; font-weight: 600; font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; color: #888; transition: all 0.2s; margin-bottom: -1.5px; background: none; border-left: none; border-right: none; border-top: none; font-family: 'Syne', sans-serif; }
+  .auth-tab.active { color: #085041; border-bottom-color: #1D9E75; }
+  .form-panel { display: none; }
+  .form-panel.active { display: block; }
+  .form-group { margin-bottom: 1rem; }
+  .form-label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .submit-btn { width: 100%; padding: 13px; background: #1D9E75; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Syne', sans-serif; margin-top: 0.5rem; transition: background 0.2s; }
+  .submit-btn:hover { background: #085041; }
+  .submit-btn:disabled { background: #aaa; cursor: not-allowed; }
+  .auth-msg { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 1rem; display: none; }
+  .auth-msg.error { background: #FCEBEB; color: #791F1F; }
+  .auth-msg.success { background: #E1F5EE; color: #085041; }
+  .pass-wrap { position: relative; }
+  .pass-wrap input { padding-right: 42px; }
+  .pass-toggle {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; color: #aaa;
+    font-size: 18px; padding: 0; display: flex; align-items: center;
+    transition: color 0.15s;
+  }
+  .pass-toggle:hover { color: #1D9E75; }
+  @media(max-width: 640px) {
+    .auth-wrap { grid-template-columns: 1fr; }
+    .auth-hero { padding: 2rem; display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-hero">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;opacity:0.7;margin-bottom:1rem;">GTU PREP AI v1.0</div>
+      <h1>Study Smarter.<br>Score Higher.</h1>
+      <p>AI-powered exam preparation platform built specifically for GTU students.</p>
+      <ul class="feature-list">
+        <li><i class="ti ti-bulb"></i> Important topic prediction with probability</li>
+        <li><i class="ti ti-notebook"></i> Auto-generated GTU-format notes</li>
+        <li><i class="ti ti-help-circle"></i> AI quiz with instant feedback</li>
+        <li><i class="ti ti-chart-bar"></i> Previous paper frequency analysis</li>
+        <li><i class="ti ti-calendar"></i> Personalized day-by-day study plan</li>
+        <li><i class="ti ti-message-circle"></i> 24/7 AI doubt solver</li>
+      </ul>
+    </div>
+    <div style="font-size:12px;opacity:0.5;margin-top:2rem;">Upload syllabus + papers → Get exam-ready in hours</div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div style="margin-bottom:1.5rem;">
+      <h2 style="font-size:22px;font-weight:800;color:#0a0a0a;">Welcome</h2>
+      <p style="font-size:13px;color:#888;margin-top:4px;">GTU Student Portal</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div id="auth-msg" class="auth-msg"></div>
+
+    <!-- LOGIN FORM -->
+    <form id="login-form" class="form-panel active" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="login-email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="login-pass" placeholder="••••••••" required>
+          <button type="button" class="pass-toggle" onclick="togglePass('login-pass', this)" tabindex="-1">
+            <i class="ti ti-eye"></i>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="login-btn">
+        <i class="ti ti-login"></i> Login
+      </button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="register-form" class="form-panel" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="reg-name" placeholder="Rahul Patel" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="reg-email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Branch</label>
+          <select id="reg-branch" required>
+            <option value="">Select</option>
+            <option>CE</option><option>IT</option><option>EC</option>
+            <option>ME</option><option>EE</option><option>Civil</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Semester</label>
+          <select id="reg-sem" required>
+            <option value="">Select</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="reg-pass" placeholder="Min 6 characters" required minlength="6">
+          <button type="button" class="pass-toggle" onclick="togglePass('reg-pass', this)" tabindex="-1">
+            <i class="ti ti-eye"></i>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="reg-btn">
+        <i class="ti ti-user-plus"></i> Create Account
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+function togglePass(inputId, btn) {
+  const input = document.getElementById(inputId);
+  const icon  = btn.querySelector('i');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'ti ti-eye-off';
+    btn.style.color = '#1D9E75';
+  } else {
+    input.type = 'password';
+    icon.className = 'ti ti-eye';
+    btn.style.color = '#aaa';
+  }
+}
+</script>
+</body>
+</html>
