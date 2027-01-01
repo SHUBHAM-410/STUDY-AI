@@ -1,7 +1,7 @@
 // =============================================================
 // backend/config/db.js — MySQL Database Configuration
 // =============================================================
-// ⚠️ SETUP REQUIRED:
+//   SETUP REQUIRED:
 //   1. Install MySQL on your machine
 //   2. Create a database: CREATE DATABASE gtu_prep;
 //   3. Set DB_* variables in your .env file
@@ -12,7 +12,7 @@ require('dotenv').config();
 const mysql = require('mysql2/promise');
 
 // -------------------------------------------------------
-// ⚠️ CONNECTION POOL — values come from .env
+//  CONNECTION POOL — values come from .env
 // -------------------------------------------------------
 const pool = mysql.createPool({
   host:     process.env.DB_HOST     || 'localhost',
@@ -20,6 +20,9 @@ const pool = mysql.createPool({
   user:     process.env.DB_USER     || 'root',
   password: process.env.DB_PASSWORD || '',   // ⚠️ set in .env
   database: process.env.DB_NAME     || 'gtu_prep',
+  ssl: process.env.DB_SSL === 'true'
+  ? { minVersion: 'TLSv1.2' }
+  : undefined,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
@@ -114,7 +117,7 @@ const SCHEMA_SQL = `
 async function initDB() {
   try {
     const conn = await pool.getConnection();
-    console.log('✅ MySQL connected successfully');
+    console.log(' MySQL connected successfully');
     conn.release();
 
     // Run schema if called directly: node backend/config/db.js
@@ -125,7 +128,7 @@ async function initDB() {
         await conn2.query(sql);
       }
       conn2.release();
-      console.log('✅ All tables created successfully');
+      console.log(' All tables created successfully');
       process.exit(0);
     }
   } catch (err) {
