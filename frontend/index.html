@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GTU Prep AI — Login</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
@@ -18,14 +18,14 @@
   .feature-list li i { font-size: 18px; flex-shrink: 0; }
   .auth-form-wrap { padding: 2.5rem; }
   .auth-tabs { display: flex; border-bottom: 1.5px solid #e5e5e5; margin-bottom: 1.5rem; }
-  .auth-tab { flex: 1; padding: 10px; text-align: center; font-weight: 600; font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; color: #888; transition: all 0.2s; margin-bottom: -1.5px; background: none; border-left: none; border-right: none; border-top: none; font-family: 'Syne', sans-serif; }
+  .auth-tab { flex: 1; padding: 10px; text-align: center; font-weight: 600; font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; color: #888; transition: all 0.2s; margin-bottom: -1.5px; background: none; border-left: none; border-right: none; border-top: none; font-family: var(--font); }
   .auth-tab.active { color: #085041; border-bottom-color: #1D9E75; }
   .form-panel { display: none; }
   .form-panel.active { display: block; }
   .form-group { margin-bottom: 1rem; }
   .form-label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .submit-btn { width: 100%; padding: 13px; background: #1D9E75; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Syne', sans-serif; margin-top: 0.5rem; transition: background 0.2s; }
+  .submit-btn { width: 100%; padding: 13px; background: #1D9E75; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: var(--font); margin-top: 0.5rem; transition: background 0.2s; }
   .submit-btn:hover { background: #085041; }
   .submit-btn:disabled { background: #aaa; cursor: not-allowed; }
   .auth-msg { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 1rem; display: none; }
@@ -51,7 +51,7 @@
 <div class="auth-wrap">
   <div class="auth-hero">
     <div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;opacity:0.7;margin-bottom:1rem;">GTU PREP AI v1.0</div>
+      <div style="font-family:var(--mono);font-size:12px;opacity:0.7;margin-bottom:1rem;">GTU PREP AI v1.0</div>
       <h1>Study Smarter.<br>Score Higher.</h1>
       <p>AI-powered exam preparation platform built specifically for GTU students.</p>
       <ul class="feature-list">

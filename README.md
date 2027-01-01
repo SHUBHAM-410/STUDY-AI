@@ -6,8 +6,8 @@ gtu-prep/
 ├── backend/
 │   ├── server.js              # Express app entry point
 │   ├── config/
-│   │   ├── db.js              # ⚠️ MySQL connection — CONFIGURE THIS
-│   │   └── gemini.js          # ⚠️ Gemini API setup — CONFIGURE THIS
+│   │   ├── db.js              #  MySQL connection — CONFIGURE THIS
+│   │   └── gemini.js          #  Gemini API setup — CONFIGURE THIS
 │   ├── middleware/
 │   │   ├── auth.js            # JWT authentication middleware
 │   │   └── upload.js          # Multer PDF upload middleware
@@ -41,7 +41,7 @@ gtu-prep/
 ├── package.json
 └── .env.example
 
-## ⚠️ SETUP STEPS (Changes You Need to Make)
+##  SETUP STEPS (Changes You Need to Make)
 
 ### 1. Install dependencies
 npm install

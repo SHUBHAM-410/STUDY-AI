@@ -24,8 +24,8 @@
   --radius-md:      10px;
   --radius-lg:      16px;
   --shadow:         0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
-  --font:           'Syne', sans-serif;
-  --mono:           'JetBrains Mono', monospace;
+  --font:           'Manrope', 'Segoe UI', sans-serif;
+  --mono:           'IBM Plex Mono', 'Consolas', monospace;
 }
 
 body {
