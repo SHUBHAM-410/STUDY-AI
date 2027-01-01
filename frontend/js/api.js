@@ -2,7 +2,7 @@
 // All backend calls go through this file
 
 // ⚠️ CHANGE THIS in production to your actual domain
-const API_BASE = 'http://localhost:3000/api';
+const API_BASE = '/api';
 
 // -------------------------------------------------------
 // Token management

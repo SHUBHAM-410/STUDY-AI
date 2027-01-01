@@ -43,6 +43,14 @@
   @media(max-width: 640px) {
     .auth-wrap { grid-template-columns: 1fr; }
     .auth-hero { padding: 2rem; display: none; }
+    .auth-form-wrap { padding: 1.5rem 1.25rem; }
+  }
+  @media(max-width: 480px) {
+    body { padding: 0; align-items: stretch; }
+    .auth-wrap { min-height: 100dvh; border-radius: 0; }
+    .auth-form-wrap { display: flex; flex-direction: column; justify-content: center; padding: 1.25rem; }
+    .form-row { grid-template-columns: 1fr 1fr; }
+    .auth-tab { font-size: 13px; }
   }
 </style>
 </head>
